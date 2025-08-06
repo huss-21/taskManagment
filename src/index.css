@@ -1,0 +1,258 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Slencio:wght@900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 50% 98%;
+    --foreground: 214 60% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 214 60% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 60% 15%;
+    --primary: 191 92% 45%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 214 60% 15%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 214 60% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 191 92% 45%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 214 60% 10%;
+    --foreground: 210 40% 98%;
+    --card: 214 60% 15%;
+    --card-foreground: 210 40% 98%;
+    --popover: 214 60% 15%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 191 92% 45%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 50% 20%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 214 50% 20%;
+    --muted-foreground: 215 16% 70%;
+    --accent: 214 50% 20%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 50% 25%;
+    --input: 214 50% 25%;
+    --ring: 191 92% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    /* Remove any height restrictions */
+    height: auto !important;
+    min-height: 100vh;
+  }
+
+  body {
+    @apply bg-background text-foreground font-slenco antialiased selection:bg-techlink-cyan selection:text-white;
+    font-display: swap;
+    min-height: 100vh;
+    /* Remove any positioning that could interfere */
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    /* Ensure normal overflow behavior */
+    overflow-x: hidden;
+    overflow-y: auto !important;
+  }
+
+  .fonts-loaded h1,
+  .fonts-loaded h2,
+  .fonts-loaded h3,
+  .fonts-loaded h4,
+  .fonts-loaded h5,
+  .fonts-loaded h6 {
+    @apply font-slenco font-black tracking-tight;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Slencio', system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  img, video {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
+  }
+
+  /* Remove all animation restrictions that might interfere */
+  * {
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white bg-opacity-70 backdrop-blur-md border border-white border-opacity-30 shadow-glass transition-all duration-300;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+  
+  .glass:hover {
+    @apply shadow-glass-hover border-opacity-50;
+  }
+
+  .container-custom {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-techlink-cyan after:origin-bottom-right after:scale-x-0 hover:after:origin-bottom-left hover:after:scale-x-100 after:transition-transform after:duration-300;
+    will-change: transform;
+  }
+  
+  .nav-link {
+    @apply relative px-3 py-2 text-base font-black transition-colors duration-300 hover:text-techlink-cyan link-underline;
+    transform: translateZ(0);
+  }
+
+  .nav-link.active {
+    @apply text-techlink-cyan after:scale-x-100;
+  }
+  
+  .section {
+    @apply py-16 md:py-24;
+  }
+  
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl mb-6 text-center font-black;
+    line-height: 1.1;
+  }
+  
+  .section-subtitle {
+    @apply text-xl text-muted-foreground max-w-3xl mx-auto text-center mb-12 font-black;
+    text-rendering: optimizeSpeed;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+  }
+  
+  .page-transition-enter {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  
+  .page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
+  }
+  
+  .page-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .page-transition-exit-active {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 150ms ease-in, transform 150ms ease-in;
+  }
+
+  .loading-skeleton {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Enhanced form field hover effects */
+  .form-field-hover {
+    @apply transition-all duration-200 ease-in-out;
+    will-change: border-color, box-shadow, transform;
+  }
+
+  .form-field-hover:hover {
+    @apply border-primary/60 shadow-lg shadow-primary/10 -translate-y-0.5;
+    box-shadow: 0 4px 12px -2px hsl(var(--primary) / 0.15), 0 0 0 1px hsl(var(--primary) / 0.2);
+  }
+
+  .form-field-hover:focus {
+    @apply border-primary shadow-lg shadow-primary/20 ring-2 ring-primary/20 -translate-y-0.5;
+    box-shadow: 0 4px 16px -2px hsl(var(--primary) / 0.25), 0 0 0 2px hsl(var(--primary) / 0.3);
+  }
+
+  .form-label-glow {
+    @apply transition-all duration-200 ease-in-out;
+    will-change: color;
+  }
+
+  .form-field-hover:hover ~ .form-label-glow,
+  .form-field-hover:focus ~ .form-label-glow {
+    @apply text-primary;
+  }
+}
+
+@layer utilities {
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* Chatbot specific fixes - Override any problematic Voiceflow styles */
+[data-voiceflow-widget] {
+  position: absolute !important;
+  z-index: 1000 !important;
+}
+
+/* Prevent any scroll locking from chatbot */
+body[style*="overflow: hidden"] {
+  overflow: auto !important;
+}
+
+/* Fix any transform issues from chatbot */
+body[style*="transform"] {
+  transform: none !important;
+}
+
+/* Ensure chatbot doesn't interfere with page flow */
+#voiceflow-chat {
+  position: absolute !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 1000 !important;
+}
